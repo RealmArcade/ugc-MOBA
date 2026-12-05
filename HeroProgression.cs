@@ -8,8 +8,11 @@ public sealed class HeroProgression
     private readonly UnitId _hero;
     private readonly HashSet<int> _rewardedDeaths = [];
     private IGameAPI? _api;
+    private const float PublishIntervalSeconds = 0.25f;
+
     private float _trackedXp;
     private float _trackedGold;
+    private float _publishTimer;
     private bool _attached;
 
     public HeroProgression(UnitId hero, HeroProgressionConfig config)
@@ -29,10 +32,8 @@ public sealed class HeroProgression
         api.SetPlayerGold(_config.PlayerIndex, _trackedGold);
         try
         {
-            api.SetLeaderboardVisible(_config.LeaderboardId, true);
-            api.ClearLeaderboard();
-            api.AddLeaderboardRow("Gold", $"{(int)_trackedGold}", null);
-            api.AddLeaderboardRow("Level", "1", null);
+            api.SetLeaderboardBoard(_config.LeaderboardId, "Hero", true);
+            PublishBoard(api, 1);
         }
         catch (Exception ex)
         {
@@ -46,7 +47,31 @@ public sealed class HeroProgression
     public void Update(IGameAPI api, float delta)
     {
         _trackedGold = api.GetPlayer(_config.PlayerIndex).Gold;
-        api.SetLeaderboardValue("Gold", $"{(int)_trackedGold}");
+
+        // Rebuilding the board costs a handful of presentation events, so it is refreshed a few times a second rather
+        // than on every tick.
+        _publishTimer -= delta;
+        if (_publishTimer > 0f)
+            return;
+
+        _publishTimer = PublishIntervalSeconds;
+        PublishBoard(api, CurrentLevel(api));
+    }
+
+    /// <summary>States the hero's gold and level on its own board, rebuilt because a row can only be appended.</summary>
+    private void PublishBoard(IGameAPI api, int level)
+    {
+        api.ClearLeaderboardBoard(_config.LeaderboardId);
+        api.AddLeaderboardBoardRow(_config.LeaderboardId, -1, string.Empty, "Gold", $"{(int)_trackedGold}");
+        api.AddLeaderboardBoardRow(_config.LeaderboardId, -1, string.Empty, "Level", $"{level}");
+    }
+
+    private int CurrentLevel(IGameAPI api)
+    {
+        if (_hero.IsValid && !_hero.IsDead)
+            return _hero.Level;
+
+        return 1 + (int)(_trackedXp / _config.XpPerLevel);
     }
 
     private void HandleUnitDied(UnitId dead, UnitId killer)
@@ -62,8 +87,7 @@ public sealed class HeroProgression
         _trackedXp = reward.Xp;
         _api.SetPlayerGold(_config.PlayerIndex, _trackedGold);
         _api.SetUnitLevel(_hero, reward.Level);
-        _api.SetLeaderboardValue("Gold", $"{(int)_trackedGold}");
-        _api.SetLeaderboardValue("Level", $"{reward.Level}");
+        PublishBoard(_api, reward.Level);
         _api.SendMessageToPlayer(
             _config.PlayerIndex,
             $"+{(int)_config.KillGold} gold (total {(int)_trackedGold}) | Level {reward.Level}");
