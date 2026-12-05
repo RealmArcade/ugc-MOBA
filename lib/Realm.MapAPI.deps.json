@@ -6,15 +6,114 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "Realm.MapAPI/1.0.0": {
+      "Realm.MapAPI/0.0.1-Pre-Alpha": {
+        "dependencies": {
+          "Realm.Ecs": "0.0.1-Pre-Alpha"
+        },
         "runtime": {
           "Realm.MapAPI.dll": {}
+        }
+      },
+      "DotRecast.Core/2025.2.1": {
+        "runtime": {
+          "lib/net9.0/DotRecast.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "DotRecast.Detour/2025.2.1": {
+        "dependencies": {
+          "DotRecast.Core": "2025.2.1"
+        },
+        "runtime": {
+          "lib/net9.0/DotRecast.Detour.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "DotRecast.Recast/2025.2.1": {
+        "dependencies": {
+          "DotRecast.Core": "2025.2.1"
+        },
+        "runtime": {
+          "lib/net9.0/DotRecast.Recast.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "MemoryPack/1.21.4": {
+        "dependencies": {
+          "MemoryPack.Core": "1.21.4"
+        }
+      },
+      "MemoryPack.Core/1.21.4": {
+        "runtime": {
+          "lib/net8.0/MemoryPack.Core.dll": {
+            "assemblyVersion": "1.21.4.0",
+            "fileVersion": "1.21.4.0"
+          }
+        }
+      },
+      "Realm.Ecs/0.0.1-Pre-Alpha": {
+        "dependencies": {
+          "DotRecast.Detour": "2025.2.1",
+          "DotRecast.Recast": "2025.2.1",
+          "MemoryPack": "1.21.4"
+        },
+        "runtime": {
+          "Realm.Ecs.dll": {
+            "assemblyVersion": "0.0.1.0",
+            "fileVersion": "0.0.1.0"
+          }
         }
       }
     }
   },
   "libraries": {
-    "Realm.MapAPI/1.0.0": {
+    "Realm.MapAPI/0.0.1-Pre-Alpha": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DotRecast.Core/2025.2.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-dGJJ4bnCQIn/rzY+8DegShPh5jdZEFm6Tc4uVMiWoP3gsw1cLn0CuM+Zr5sQ4bNajuEWfrymAoNM9gkh/ZayYQ==",
+      "path": "dotrecast.core/2025.2.1",
+      "hashPath": "dotrecast.core.2025.2.1.nupkg.sha512"
+    },
+    "DotRecast.Detour/2025.2.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-KSm2lTGIp0NoilYyHiJ15az178WAPkyUB5wk9ujw6P8tJvqnoCAwzxHoTAhjxWSdJZovrMjfzD7Lt4hh1TlHOg==",
+      "path": "dotrecast.detour/2025.2.1",
+      "hashPath": "dotrecast.detour.2025.2.1.nupkg.sha512"
+    },
+    "DotRecast.Recast/2025.2.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-LxJYYhAkFbS9UCIHKBub0/o8Q8hm5cH/jQguA1gCAJx82sdnQ3Zk9qHyuuZUaIZuLWlvxYHoX44WUgtOq/pq9Q==",
+      "path": "dotrecast.recast/2025.2.1",
+      "hashPath": "dotrecast.recast.2025.2.1.nupkg.sha512"
+    },
+    "MemoryPack/1.21.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-wy3JTBNBsO8LfQcBvvYsWr3lm2Oakolrfu0UQ3oSJSEiD+7ye0GUhYTaXuYYBowqsXBXWD9gf2218ae0JRiYVQ==",
+      "path": "memorypack/1.21.4",
+      "hashPath": "memorypack.1.21.4.nupkg.sha512"
+    },
+    "MemoryPack.Core/1.21.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6RszGorZ0ejNmp37ZcboPBMvvPCuNW2jlrdQfcs/lMzE5b3pmPF6hsm/laDc34hRlbAST1ZxaX/DvYu2DF5sBQ==",
+      "path": "memorypack.core/1.21.4",
+      "hashPath": "memorypack.core.1.21.4.nupkg.sha512"
+    },
+    "Realm.Ecs/0.0.1-Pre-Alpha": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
