@@ -17185,8 +17185,7 @@
       "PosY": 0,
       "PosZ": -68,
       "RotationY": 120,
-      "Scale": 5,
-      "Level": 1
+      "Scale": 5
     },
     {
       "TemplateId": "resource/resource_001",
@@ -17194,8 +17193,7 @@
       "PosY": 0,
       "PosZ": 70,
       "RotationY": 314.99994,
-      "Scale": 5,
-      "Level": 1
+      "Scale": 5
     }
   ],
   "Decals": [],
