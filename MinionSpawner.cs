@@ -46,7 +46,7 @@ public sealed class MinionSpawner
         var spawned = 0;
         spawned += SpawnTeam(api, 0, baseTeam1, baseTeam2);
         spawned += SpawnTeam(api, 1, baseTeam2, baseTeam1);
-        api.BroadcastMessage($"Minion wave deployed: {spawned} units across 3 lanes per team.");
+        Console.WriteLine($"Minion wave deployed: {spawned} units across 3 lanes per team.");
     }
 
     private int SpawnTeam(IGameAPI api, int player, Vector3 start, Vector3 destination)

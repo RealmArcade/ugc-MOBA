@@ -22,18 +22,32 @@
     <Reference Include="Realm.Ecs">
       <HintPath>lib/Realm.Ecs.dll</HintPath>
     </Reference>
+    <Using Include="Realm.Maps" />
     <Using Include="Realm.Ecs" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Remove="example\**\*.cs" />
-    <None Remove="example\**\*" />
+    <Using Include="GameClientWorld.WasmRandomProxy" Alias="Random" />
   </ItemGroup>
   <ItemGroup>
     <TrimmerRootAssembly Include="$(AssemblyName)" />
   </ItemGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>embedded</DebugType>
+    <Optimize>false</Optimize>
+    <StripSymbols>false</StripSymbols>
+    <IlcGenerateCompleteTypeMetadata>true</IlcGenerateCompleteTypeMetadata>
+    <IlcDwarfVersion>5</IlcDwarfVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>embedded</DebugType>
+    <Optimize>true</Optimize>
+    <StripSymbols>false</StripSymbols>
+  </PropertyGroup>
   <ItemGroup>
     <DirectPInvoke Include="env" />
     <LinkerArg Include="-Wl,--allow-undefined" />
+    <LinkerArg Include="-g" Condition="'$(Configuration)' == 'Debug'" />
+    <LinkerArg Include="-gdwarf-5" Condition="'$(Configuration)' == 'Debug'" />
   </ItemGroup>
   <Target Name="EnableAotLate" BeforeTargets="ImportRuntimeIlcPackageTarget;IlcCompile;_ComputeAssembliesToCompileToNative">
     <PropertyGroup>
@@ -41,7 +55,7 @@
       <IlcLlvmTarget>wasm32-unknown-wasip1</IlcLlvmTarget>
     </PropertyGroup>
   </Target>
-    <Target Name="FixWasiSdkLinkArgs" BeforeTargets="LinkNative;LinkNativeLlvm">
+  <Target Name="FixWasiSdkLinkArgs" BeforeTargets="LinkNative;LinkNativeLlvm">
     <PropertyGroup>
       <IlcWasmGlobalBase>1048576</IlcWasmGlobalBase>
     </PropertyGroup>
@@ -52,11 +66,6 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.DotNet.ILCompiler.LLVM" Version="10.0.0-rc.1.26357.1" />
     <PackageReference Include="runtime.win-x64.Microsoft.DotNet.ILCompiler.LLVM" Version="10.0.0-rc.1.26357.1" />
-  </ItemGroup>
-  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-    <IlcDwarfVersion>5</IlcDwarfVersion>
-  </PropertyGroup>
-  <ItemGroup>
-    <Using Include="Realm.Maps" />
+    <PackageReference Include="runtime.linux-x64.Microsoft.DotNet.ILCompiler.LLVM" Version="10.0.0-rc.1.26357.1" />
   </ItemGroup>
 </Project>

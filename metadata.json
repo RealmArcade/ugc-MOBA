@@ -4,8 +4,8 @@
   "EngineGeneration": 2,
   "Strings": {},
   "MapProperties": {
-    "MapName": "Realm MOBA Demo",
-    "MapDescription": "Three-lane MOBA demo with towers, waves, and a hero.",
+    "MapName": "MOBA",
+    "MapDescription": "Map template for a MOBA game",
     "Author": null,
     "DiscordServerInviteLink": null,
     "SuggestedPlayers": null,
@@ -18,24 +18,24 @@
     "MapHeight": 128,
     "PlayableWidth": null,
     "PlayableHeight": null,
-    "CameraBoundsLeft": null,
-    "CameraBoundsRight": null,
-    "CameraBoundsTop": null,
-    "CameraBoundsBottom": null,
-    "SkyboxPath": null,
-    "GrassVisibilityRange": null,
+    "CameraBoundsLeft": -128,
+    "CameraBoundsRight": 128,
+    "CameraBoundsTop": -128,
+    "CameraBoundsBottom": 128,
+    "SkyboxPath": "Assets/skyboxes/jade_shrine.png",
+    "GrassVisibilityRange": 320,
     "LoadingImage": null,
     "LoadingMusic": null,
     "LoadingTitle": null,
     "LoadingSubtitle": null,
     "LoadingBodyText": null,
     "HowToPlayObjective": null,
-    "Version": null,
+    "Version": "1.0.0",
     "Changelog": null,
-    "PlayerSlots": null,
-    "Teams": null,
-    "Tags": null,
-    "MapType": null,
+    "Tags": [
+      "Map Template"
+    ],
+    "MapType": "Asset Pack",
     "TestAiPlayerCount": null,
     "TestRandomizeSlots": null,
     "TestRandomSeed": null,
@@ -3786,5 +3786,10 @@
       "Attribution_ImportedFromMap": null
     }
   },
-  "gdshader": {}
+  "gdshader": {},
+  "Contributors": [
+    "speige"
+  ],
+  "Attributions": [],
+  "EngineVersion": "0.0.1_Alpha"
 }

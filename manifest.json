@@ -1,11 +1,10 @@
 {
   "MapName": "MOBA",
-  "Author": "Realm",
+  "Author": "speige",
   "Version": "1.0.0",
   "Description": "",
   "Tags": [],
   "Maintainers": [],
-  "GreenlitReferences": [],
   "Attribution_SourceMap": [],
   "IsTestVersion": false,
   "Assets": {
@@ -32,7 +31,8 @@
       "stone_fortification_gate.rmesh": "854f7f13d806433097056a3c9a7be45234203cb24d5eace98963802cc7dd22dc",
       "stone_gate_arch.rmesh": "444b2df7da89543c1f0cea0b0c42d19ce7e2403b560f9ebe33a37c1338d0992d",
       "timber_framed_house.rmesh": "ba91635b292724e33f89b8134cc62e33bc8338c9bc8a20811523c520233f3e53",
-      "treehouse_structure.rmesh": "3c820bb2db66415df3973eee2051f549b0a46806e1c096800b8abbfbf0167268"
+      "treehouse_structure.rmesh": "3c820bb2db66415df3973eee2051f549b0a46806e1c096800b8abbfbf0167268",
+      "castle.rmesh": "67db391ee1f5ffe85adf69ac230d5a653b506fd0e317436e111f084acd19faef"
     },
     "Character": {
       "arrow_quiver.rmesh": "c7d8a03b9278319c0a1fe0f094bd6c95e9d12aac16d83cf22865078cc7f9567a",
@@ -45,11 +45,11 @@
       "wooden_box.rmesh": "207fef4bdcab1262de17171e9420e988e9960ed033ca2d8c118a93517acb8ada",
       "wooden_crate.rmesh": "bf0d7945535f8e600d9de466f6443ec4b57c1eae15de2dd85bfc428cccf81984"
     },
-    "Decal": {},
-    "Icon": {},
+    "Decal": null,
+    "Icon": null,
     "Item": null,
     "Music": null,
-    "Noise": {},
+    "Noise": null,
     "Prop": {
       "banner_pole_1.rmesh": "406b236d0b7a229aba1ec6d4787740b227fceb24d1b5e3e337b5993e2332a7a6",
       "birch_tree.rmesh": "8780bc5eaf731de591ad07546b249e9c6e7ad465eb21a9555d91866d52003ddf",
@@ -72,15 +72,16 @@
       "stone_well.rmesh": "126d87e9069d10b56de5c6ceb83f41c462c11e0bb6adc95c86bf58b0a3fd2fec",
       "tattered_banner_pole.rmesh": "862f4510e93c69ce12672569b5daf01fca806b82c87ab113520f35e278f8546f",
       "wooden_barrel_prop.rmesh": "d71d770c3341cb2bfff7b34d67e6941de31a30b314979605a737d8a9c4f5ded1",
-      "wooden_cart.rmesh": "b0baf967394739f03a87a8230d629d728b4f0893af3fc733db653c0b1e46370d"
+      "wooden_cart.rmesh": "b0baf967394739f03a87a8230d629d728b4f0893af3fc733db653c0b1e46370d",
+      "wooden_box.rmesh": "207fef4bdcab1262de17171e9420e988e9960ed033ca2d8c118a93517acb8ada"
     },
-    "Ribbon": {},
-    "Shader": {},
+    "Ribbon": null,
+    "Shader": null,
     "Skybox": {
       "jade_shrine.rtex": "128fbaed7adbb0d6fd54edb36808fcc3991b478a927e144323d7896cae71c93e"
     },
     "SoundEffect": null,
-    "Spritesheet": {},
+    "Spritesheet": null,
     "Terrain": {
       "ancient_jungle_mossy_stone.rtex": "ae03d453928fbc21692b825a56c46055d2ebad7ac20976fdddbff00021c31e1d",
       "ancient_jungle_overgrown_path.rtex": "fb435a844e25897385139b550782eef607376867383c37a40b561f5441b8bf16",
@@ -98,6 +99,45 @@
       "wild_grass.rtex": "07dbfa31ef6245341f9e0fd304243b416285dd005e14dae3fd9cd5ebf8829eed"
     },
     "vfx_radial": null,
-    "vfx_vertical": null
+    "vfx_vertical": null,
+    "Other": {
+      ".gitignore": "51812193816cc5a8ef78ae10ebd6bcde38cdc76a8ef50f97534520230400f464",
+      "AGENTS.md": "891a37c63c6d8bec37bdea9e67b07e9ab2f4649ffe251f7c01ad07093da29348",
+      "Attribution_SourceMapAttribute.cs": "3b1e37e546f2b74e8d42baf0dbc3b82301dc1931a0cb82e6e86e79d7e497a4dc",
+      "Directory.Build.targets": "7424a53a847319e9ea56b8b31bc476b685d84b940eabfaa3a17ef2fa9bfe20b3",
+      "HeroProgression.cs": "8219449a83cecba2cfc1d2a6cacdc831028a69f33c723edf874f8180932adfae",
+      "LanePathfinder.cs": "e08b356a29e7e3014f083685c5e534d6566f9af2a9e482418dcc759504abba6f",
+      "LICENSE.md": "c189eb3b9c9bf382f3b89840846f08f8b4f05e9a468905d2ede4975ad6b02239",
+      "MapScript.cs": "820015111ebc2f771d3318304cd3db902f3c273a4966431b7ea96d558e9018bf",
+      "MapScript.csproj": "77814804230d773a8b32b7e2278dab7d46a2f23837cc4561e337e8d1cbb2c568",
+      "MapScript.slnx": "1a1531af14e74c45b88e1b6205beac2f57f6545f017003fd34529519d5da53d4",
+      "MeleeRules.cs": "8eeb84027956c2ca64095f44efe1895d5a788b3b79e55e13a2d86fd687d3b33d",
+      "metadata.json": "4327360de9d56c07c5ed1042c0fec673c9d5003c38610fff434af48010031145",
+      "MinionSpawner.cs": "ef2ed3682e02a80c4d9405e2a14805ee9b7ace3cc10f63f56439e38169f1f102",
+      "NamedPoints.cs": "8717c632c2d8a02dbc77e6f02c8f0340741861e9f37cd8457d1d2d538a8e664d",
+      "NuGet.config": "2211ce92e32f9c93bc98f9172c70cae0d41e5fe750e3a28a245eb754e6c3a389",
+      "temp_map_workspace.slnx": "a29acf8e4ae490cce5f30e0f0c8b0eac95d3d192da239c846ffae8d926432bcb",
+      "terrain.json": "9c205d338a461d798d9158b59786996f314fa3934c82435fad6d35b9e413ccd2",
+      "terrain_cliff_splat_indices.exr": "e61f1c42819a7fa6d14134dae5eeb1914fd57837a9137d41c8a0533a6b28228d",
+      "terrain_cliff_splat_weights.exr": "84f5620b646a8275b83d7dda7396b007773b7b6aa0576809c5100c1e76f10504",
+      "terrain_heights.exr": "80b57cd089dbd7b4383de9b2f12031856395e784d0db2461e6e2c413c3824ef3",
+      "terrain_pathing.png": "49a168325dc803c72b2579a3acaa6e707cf0a828e17648e0fe41a390325bf3ad",
+      "terrain_splat_indices.exr": "6806c6bec6d880bc32027eb924607ce389171b711fbbc2b05c0a8ba7808de043",
+      "terrain_splat_weights.exr": "f6a774ac91bd0dec9b903c642b81b553ccdebff7a238c3da73f8e0a8aa2e6a6d",
+      "terrain_water.exr": "e4b8f86e3a947236b949e5601af1ed3d84e3681cea570d60994a6afe9749b248",
+      "TowerAI.cs": "e773b9f0c9cf4d13deaa4e5efafe7fe343db360f3483e19d287b0742b172d84d",
+      ".freebuff/.gitignore": "716e5d94120b15cdac1221eec962037a7b68d3dc5fff1840d728021c256fafb3",
+      "thumbnail.webp": "31180574702cba4455506f4f5b98feda2fde0b80a69ce8c4d299123fed8ffc51",
+      "wit/game.g.wit": "81b8bf4e8b44d560e90241eaed34ad483a3ebe61e0762a5f004133b18e9fbfb1",
+      "lib/Realm.Ecs.dll": "7bc339081d861c33fe31cdf81ee9ce4a400683f952407caee6838e7b7ed0e815",
+      "lib/Realm.Ecs.pdb": "15c2143419b6df23a1a384e6c3ed7f198c73fe2703b7f5dc6f1992edfd7d0e46",
+      "lib/Realm.Ecs.xml": "8640bbfb556498c0958e8548a23c91ddc0c9b6da35df91ff024ef57b4da49c6b",
+      "lib/Realm.EditorAPI.xml": "0dccafb1a4aeaec7c3a5175fc120be121f25f5b05b6180d561204e2371809934",
+      "lib/Realm.MapAPI.deps.json": "bdce1ef67a349d0c94b261348721da78f37a136b7044263d25e5e1de67adc181",
+      "lib/Realm.MapAPI.dll": "ffd89a1995aa6bf181c2ea2826a530163b8352dcb36857fd02d36491b9b57249",
+      "lib/Realm.MapAPI.pdb": "9dcb48c33dbe8f49cf86b17b7aedfb2ab6166700fbfa68af1c823eed3a2fa674",
+      "lib/Realm.MapAPI.xml": "e44cebc18f8911a53e77a6ea05dead584b696a40ff29c899b465434c1e3dd14a",
+      "bin/script/MapScript.wasm": "197eb9201b4805685b7d8b07a39efaeef0c50e8fb4fa94b076916a9ad2b4512e"
+    }
   }
 }

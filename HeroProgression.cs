@@ -37,7 +37,7 @@ public sealed class HeroProgression
         }
         catch (Exception ex)
         {
-            api.BroadcastMessage($"HeroProgression leaderboard setup failed: {ex.Message}");
+            Console.WriteLine($"HeroProgression leaderboard setup failed: {ex.Message}");
         }
 
         api.SendMessageToPlayer(_config.PlayerIndex, $"Starting gold: {(int)_trackedGold}");
